@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Ashley 💖</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+    background: radial-gradient(circle at top, #ff4d88, #2b0030 70%);
+  }
+
+  .bg-flowers {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .bg-flowers span {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.7;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  .lock-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #ff9ac1, #2b0030);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .plant {
+    font-size: 90px;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .bar {
+    width: 80%;
+    height: 14px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+  }
+
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ff4d88,#ffb3d9);
+    transition: width 0.3s;
+  }
+
+  .game-area {
+    margin-top: 20px;
+    width: 250px;
+    height: 250px;
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flower-game {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+  }
+
+  .water-btn {
+    margin-top: 15px;
+    padding: 12px 18px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ashley {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg,#fff,#ff4d88,#fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.35);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,77,136,0.3);
+    line-height: 1.7;
+    min-height: 250px;
+    white-space: pre-wrap;
+  }
+
+  .btn {
+    margin-top: 12px;
+    display: inline-block;
+    padding: 10px 15px;
+    background: #ff4d88;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+
+  .effect {
+    position: fixed;
+    font-size: 20px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-flowers" id="bg"></div>
+
+<!-- LOCK SCREEN MINI GAME -->
+<div class="lock-screen" id="lock">
+  <div class="plant">🌱</div>
+  <h2>catch the flowers to unlock the love letter</h2>
+  <p>help your love bloom for Ashley 💖</p>
+
+  <div class="bar"><div class="fill" id="fill"></div></div>
+
+  <div class="game-area" id="gameArea"></div>
+</div>
+
+<header>
+  <div class="ashley">ASHLEY</div>
+  <h2>happy 4 months my love 💖</h2>
+</header>
+
+<div class="container">
+  <div class="card" id="message"></div>
+
+  <div class="btn" onclick="copyMsg()">copy message</div>
+  <div class="btn" onclick="burst()">tap for love 🩷</div>
+</div>
+
+<audio id="music" loop>
+  <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let progress = 0;
+let clicks = 0;
+const text = `hi baby, happy four months to us. every single day with you has been amazing. i cant believe its already been four months, my love. it still feels like everything started just yesterday, but at the same time, it feels like ive known you my whole life. despite our ups and downs, we always manage to talk things out together, and we always find our way back to each other.
+
+up until now, my heart still feels the same as the day we first talked. it still flutters, it still gets nervous, and it still has those soft kilig feelings every time i think about you or hear from you. nothing has changed in the way i feel for you, except that it keeps growing stronger every single day.
+
+every day, i keep falling in love with you more and more. even in the simplest moments, you always find a way to make my day better. and even now, i still smile every time i read your i love yous, your i miss yous, and your mwamwas. those little words mean everything to me, more than you probably realize. and i know for a fact this smile will never fade as long as its you.
+
+i love you so much for making me the happiest man ever, baby. you came into my life and made everything feel lighter, warmer, and more meaningful. you make even ordinary days feel special just by being in them. im always looking forward to what the future holds for us, and i want all of it to be with you, no matter how far or how hard things may get.
+
+that future we dream of, i want us to build it slowly, together, step by step. i want us to grow, to learn, and to stay by each other’s side through everything. and i believe that future will always feel the same warmth and love we feel right now since the day we met.
+
+i will wait for you forever, my love. having someone as special as you is something i will always keep and treasure. you are not just someone i love, you are my peace, my happiness, and my home. and no amount of anything in this world could ever replace you. 🩷`;
+
+let i = 0;
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 25);
+  }
+}
+
+function spawnFlower(){
+  const area = document.getElementById('gameArea');
+  const f = document.createElement('div');
+  f.className = 'flower-game';
+  f.innerText = ['🌸','🌷','🌺','💮'][Math.floor(Math.random()*4)];
+  f.style.left = Math.random()*200 + 'px';
+  f.style.top = Math.random()*200 + 'px';
+
+  f.onclick = () => {
+    f.remove();
+    clicks++;
+    progress += 12;
+    document.getElementById('fill').style.width = progress + '%';
+
+    if(progress >= 100){ unlock(); }
+  };
+
+  area.appendChild(f);
+  setTimeout(()=>f.remove(), 2000);
+}
+
+setInterval(spawnFlower, 700);
+
+function unlock(){
+  document.getElementById('lock').style.display = 'none';
+  document.getElementById('music').play();
+  startBgFlowers();
+  typeWriter();
+}
+
+function startBgFlowers(){
+  const bg = document.getElementById('bg');
+  const flowers = ['🌸','🌷','💮','🌺','🌼'];
+
+  setInterval(()=>{
+    const f = document.createElement('span');
+    f.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.animationDuration = (4+Math.random()*6)+'s';
+    bg.appendChild(f);
+    setTimeout(()=>f.remove(),9000);
+  },150);
+}
+
+function copyMsg(){
+  navigator.clipboard.writeText(text);
+  alert('copied 💖');
+}
+
+function burst(){
+  for(let i=0;i<25;i++){
+    const s=document.createElement('div');
+    s.className='effect';
+    s.innerText='🩷';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top='80vh';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
